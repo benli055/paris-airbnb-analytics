@@ -19,7 +19,7 @@ This project examines 16,008 Airbnb listings across Paris through four themes:
 
 ## Live Website
 
-(TO BE UPLOADED HERE)
+[[link](https://benli055.github.io/paris-airbnb-analytics/)]
 
 
 ## Individual Contributions
