@@ -1,0 +1,141 @@
+---
+title: Introduction
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python (proj-venv)
+    language: python
+    name: proj-venv
+---
+
+At first glance, finding an Airbnb in Paris may seem straightforward, with plenty of accommodation options and consistently high guest review scores across thousands of ratings. However, if we look at it more closely, the listings raise important questions about how accommodation costs vary by neighbourhood and room type, whether listings are available during a travel period, and how guest reviews reflect different aspects of the accommodation experience. Choosing a suitable accommodation involves understanding the trade-offs between these factors rather than relying on any single number.
+
+This project explores Airbnb listings across Paris to help travellers make more informed decisions regarding accommodation choices. Following the Martini Glass structure, each chapter begins with a guided walkthrough of key findings before opening up into an interactive dashboard, where readers can explore the data based on their own preferences, budgets, and travel needs.
+
+
+## The Dataset
+
+This project uses the Airbnb Property Rental Price dataset, compiled for the Datavidia 9.0 challenge using publicly available information originally collected by Inside Airbnb. The original dataset contains 261,894 listings and 55 attributes across international locations, of which 16,008 listings across 20 neighbourhoods in Paris form the focus of our analysis. Recorded guest reviews span from 2008 to March 2025, although the exact data collection date is unknown.
+
+
+The following attributes matter the most to our story:
+
+**Property and price (room_type, price):** Describe the type of accommodation offered and its nightly listing price, allowing travellers to compare accommodation options based on their preferences and budget.
+
+**Geographic location (neighbourhood_cleansed, latitude, longitude):** Identify where listings are located within Paris, which allows us to explore geographic differences in prices, availability, ratings, and other variables.
+
+**Availability and host status (availability_60, host_is_superhost):**  Captures the number of available days within the next 60 days at the time of collection and whether a listing is managed by a superhost.
+
+**Guest experience (review_scores_cleanliness, review_scores_accuracy, review_scores_checkin, review_scores_communication, review_scores_location, review_scores_value):** Measures guests' experiences across categories such as cleanliness, accuracy, check-in, communication, location, and value.
+
+
+## Dataset Information
+
+**Dataset:** Airbnb Property Rental Price
+
+**Source:** Datavidia 9.0 / Inside Airbnb
+
+**URL:** [Airbnb Property Rental Price](https://www.kaggle.com/datasets/datavidia/airbnb-property-rental-price/data)
+
+**License:** MIT
+
+**Date Accessed:** October 6, 2026
+
+**Time Period:** June 2008 - March 2025 (recorded review dates but exact collection date is unknown)
+
+
+The following table describes all 55 attributes in the original dataset:
+
+| Attribute Name | Attribute Type | Data Semantics | Cardinality |
+| :--- | :--- | :--- | :---: |
+| **id** | Categorical (Nominal) | Unique identifier for each listing | 261,894 |
+| **name** | Categorical (Nominal) | Name of the Airbnb listing | 255,881 |
+| **description** | Categorical (Nominal) | Textual description of the listing | 234,666 |
+| **property_type** | Categorical (Nominal) | Type of property being offered | 141 |
+| **room_type** | Categorical (Nominal) | Type of room being offered | 4 |
+| **accommodates** | Quantitative (Ratio) | Maximum number of guests accommodated | [1, 16] guests |
+| **bathrooms** | Quantitative (Ratio) | Number of bathrooms | [0, 50] |
+| **bathrooms_text** | Categorical (Nominal) | Textual description of bathrooms | 66 |
+| **bedrooms** | Quantitative (Ratio) | Number of bedrooms | [0, 50] |
+| **beds** | Quantitative (Ratio) | Number of beds | [0, 121] |
+| **amenities** | Categorical (Nominal) | Amenities provided by the listing | 250,034 |
+| **host_id** | Categorical (Nominal) | Unique identifier for each host | 173,602 |
+| **host_name** | Categorical (Nominal) | Name of the host | 44,582 |
+| **host_since** | Temporal | Date the host joined Airbnb | 2008-03-03 to 2025-03-11 |
+| **host_location** | Categorical (Nominal) | Location where the host resides | 10,189 |
+| **host_about** | Categorical (Nominal) | Textual self-description of the host | 75,483 |
+| **host_response_time** | Categorical (Ordinal) | How quickly the host responds to inquiries | 4 |
+| **host_response_rate** | Quantitative (Ratio) | Percentage of inquiries answered by the host | [0%, 100%] |
+| **host_acceptance_rate** | Quantitative (Ratio) | Percentage of booking requests accepted | [0%, 100%] |
+| **host_is_superhost** | Categorical (Nominal) | Whether the host has Superhost status | 2 |
+| **host_neighbourhood** | Categorical (Nominal) | Neighbourhood where the host resides | 8,251 |
+| **host_listings_count** | Quantitative (Ratio) | Number of listings associated with the host | [0, 5,374] |
+| **host_total_listings_count** | Quantitative (Ratio) | Total number of listings associated with the host | [0, 9,988] |
+| **host_verifications** | Categorical (Nominal) | Verification information associated with the host | 9 |
+| **host_has_profile_pic** | Categorical (Nominal) | Whether the host has a profile picture | 2 |
+| **host_identity_verified** | Categorical (Nominal) | Whether the host's identity is verified | 2 |
+| **latitude** | Quantitative (Interval) | Geographical latitude of the listing | [-43.44011, 60.0253592] |
+| **longitude** | Quantitative (Interval) | Geographical longitude of the listing | [-159.71428, 153.63466] |
+| **neighbourhood** | Categorical (Nominal) | Reported neighbourhood of the listing | 7,486 |
+| **neighborhood_overview** | Categorical (Nominal) | Textual description of the listing's neighbourhood | 111,166 |
+| **neighbourhood_cleansed** | Categorical (Nominal) | Standardized neighbourhood name | 5,398 |
+| **city** | Categorical (Nominal) | City or geographic market associated with the listing | 108 |
+| **price** | Quantitative (Ratio) | Nightly listing price | [0, 1,000] monetary units |
+| **has_availability** | Categorical (Nominal) | Whether the listing has any availability | 2 |
+| **availability_30** | Quantitative (Ratio) | Available days within the next 30 days | [0, 30] days |
+| **availability_60** | Quantitative (Ratio) | Available days within the next 60 days | [0, 60] days |
+| **availability_90** | Quantitative (Ratio) | Available days within the next 90 days | [0, 90] days |
+| **availability_365** | Quantitative (Ratio) | Available days within the next 365 days | [0, 365] days |
+| **availability_eoy** | Quantitative (Ratio) | Available days through the end of the year | [0, 317] days |
+| **number_of_reviews** | Quantitative (Ratio) | Total number of reviews received | [0, 3,117] |
+| **number_of_reviews_ltm** | Quantitative (Ratio) | Number of reviews received in the last 12 months | [0, 1,290] |
+| **number_of_reviews_l30d** | Quantitative (Ratio) | Number of reviews received in the last 30 days | [0, 113] |
+| **number_of_reviews_ly** | Quantitative (Ratio) | Number of reviews received in the last year | [0, 1,217] |
+| **first_review** | Temporal | Date of the first guest review | 2008-06-22 to 2025-03-15 |
+| **last_review** | Temporal | Date of the most recent recorded guest review | 2011-06-23 to 2025-03-16 |
+| **review_scores_rating** | Categorical (Ordinal) | Overall guest rating of the listing | 197 |
+| **review_scores_accuracy** | Categorical (Ordinal) | Guest rating of listing description accuracy | 190 |
+| **review_scores_cleanliness** | Categorical (Ordinal) | Guest rating of property cleanliness | 217 |
+| **review_scores_checkin** | Categorical (Ordinal) | Guest rating of the check-in experience | 185 |
+| **review_scores_communication** | Categorical (Ordinal) | Guest rating of communication with the host | 183 |
+| **review_scores_location** | Categorical (Ordinal) | Guest rating of the listing's location | 200 |
+| **review_scores_value** | Categorical (Ordinal) | Guest rating of value for money | 205 |
+| **reviews_per_month** | Quantitative (Ratio) | Average number of reviews received per month | [0.01, 82.6] |
+| **estimated_occupancy_l365d** | Quantitative (Ratio) | Estimated occupancy over the past 365 days | [0, 255] nights |
+| **estimated_revenue_l365d** | Quantitative (Ratio) | Estimated revenue over the past 365 days | [0, 255,000] monetary units |
+
+
+## Impact and Utility
+
+This analysis helps travellers planning a trip to Paris (especially inexperienced ones) identify Airbnb accommodation options that align with their budget, location preferences, and expectations for their stay. By understanding the differences across room types and neighbourhoods, travellers can make more informed decisions when looking for accommodations, while keeping in mind that current prices and availability may be different from the data being recorded.
+
+To guide the reader down the stem of the Martini structure, this story addresses the following research questions before opening up to free exploration:
+
+### 1. How does listing price vary across different room types in Paris?
+
+This chapter compares nightly listing prices and price distributions across different room types. Prices vary across room types, offering options for different budgets. 
+
+However, affordability also depends on neighbourhood and guest capacity, as explored in Chapter 2.
+
+### 2. How do Airbnb listing prices vary across neighbourhoods within Paris?
+
+This chapter examines pricing across the 20 Paris neighbourhoods and different guest capacities. Median listing prices nearly double across neighbourhoods and generally increase with guest capacity. 
+
+However, affordable accommodation options may not always be available, making availability another important consideration.
+
+### 3. In Paris, how does future availability over the next 60 days differ across room types and neighbourhoods?
+
+This chapter examines availability across neighbourhoods and host categories. Availability patterns differ between neighbourhoods and Superhost status. 
+
+Beyond affordability and availability, review scores provide further insight into the guest experience.
+
+### 4. How do Airbnb review scores vary geographically across Paris, and how do these patterns differ by room type and rating category?
+
+This chapter examines geographic patterns in review scores across room types and rating categories. Average ratings generally exceed 4.5 across Paris, with entire homes and apartments having the widest geographic coverage. 
+
+Together, the four findings guide travellers towards exploring accommodation options that balance price, availability, and guest experience.

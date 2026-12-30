@@ -1,0 +1,44 @@
+---
+title: References
+---
+
+---
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python (proj-venv)
+    language: python
+    name: proj-venv
+---
+
+## Data Source
+
+The Airbnb Property Rental Price dataset was put together for the Datavidia 9.0 challenge to show short-term rental market information across international cities. The original data comes from Inside Airbnb, a project that collects and cleans public information from the Airbnb website.
+
+- **Dataset link:** [Airbnb Property Rental Price Dataset](https://www.kaggle.com/datasets/datavidia/airbnb-property-rental-price/data)
+- **Original data source:** [Inside Airbnb](https://insideairbnb.com/get-the-data/)
+- **Data Dictionary:** [Inside Airbnb Data Dictionary](https://insideairbnb.com/get-the-data/)
+- **License:** [MIT License](https://www.mit.edu/~amini/LICENSE.md)
+- **Copyright:** Copyright (c) 2013 Mark Otto and 2017 Andrew Fong.
+
+## Tools Used
+
+- **Python and Pandas:** Data cleaning, wrangling, aggregation, and analysis.
+- **Altair and Vega-Lite:** Development of static visualizations and interactive dashboards.
+- **Vega-Embed:** Integration of interactive visualizations into the website.
+- **Jupyter Notebook:** Exploratory data analysis and visualization development.
+- **Quarto:** Website development and presentation.
+- **Git and GitHub:** Version control, team collaboration, and website hosting.
+- **AI Assistance:** AI tools were used to support debugging and brainstorming throughout the project.
+
+## Individual Contribution Statement
+
+- **Markus Chu:** Chapter 1 (Property) and the Dataset Information section.
+- **Mina Hu:** Chapter 2 (Price) and the References and Exceeds Expectations sections.
+- **Mitraa Nazirkar:** Chapter 3 (Availability) and the Limitations section.
+- **Benjamin:** Chapter 4 (Location) and the Introduction section.

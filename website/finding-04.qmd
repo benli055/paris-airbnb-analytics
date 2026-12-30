@@ -1,0 +1,58 @@
+---
+title: Airbnb ratings are generally high across Paris, with entire homes and apartments showing the greatest geographic consistency. 
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python (proj-venv)
+    language: python
+    name: proj-venv
+---
+
+<!-- TODO: Copy and Paste this template for other findings -->
+
+<script>
+  // TODO: Update the JSON file paths to match your exported Altair/Vega-Lite chart specifications
+  vegaEmbed('#chart1', './charts/chapter4_chart1.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+  vegaEmbed('#chart2', './charts/chapter4_chart2.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+
+  vegaEmbed('#ch4_dashboard', './charts/chapter4_dashboard.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+
+</script>
+
+
+<div id="chart1"></div>
+*Figure 1: Across 10,000 sampled Airbnb listings in Paris (n = 10,000 of 16,008 listings), mean review scores generally exceed 4.5 across populated geographic grid cells. Entire homes and apartments show the widest geographic coverage, while hotel and shared rooms have more localized coverage. *
+
+Even though Airbnb ratings are generally high across Paris, their geographic distribution differs by room type. Entire homes and apartments show relatively consistent ratings across a wider area, while hotel and shared rooms contain more localized patterns. For guests or travellers comparing accommodation options, this suggests that high overall ratings may hide geographic differences within individual room types. To better understand these differences, the next figure measures how much review scores vary across districts in Paris.
+
+
+<div id="chart2"></div>
+*Figure 2: Across 10,000 sampled Airbnb listings in Paris (n = 10,000 of 16,008 listings), entire homes/apartments exhibit the least geographic variation across all six review score categories (SD = 0.030-0.076). Shared room ratings exhibit the greatest variation in five of the six categories, particularly for cleanliness (SD = 0.345), while hotel rooms have the greatest variation in value ratings (SD = 0.360). *
+
+(Note: Higher standard deviations indicate that average ratings differ more across districts, while lower values indicate that average ratings vary less across districts.)
+
+
+These findings suggest that geographic differences in review scores are more pronounced for shared and hotel rooms than for entire homes and apartments. For example, the geographic variation in cleanliness ratings for shared rooms is more than eleven times that of entire homes and apartments. Hence, comparing ratings at the district level may be useful, especially when considering shared or hotel rooms. However, their smaller sample sizes may also make district-level averages more sensitive to individual listings.
+
+
+## How do Airbnb review scores vary geographically across Paris by room type and price range?
+
+<div id="ch4_dashboard"></div>
+
+Bridging to Chapter 1, the dashboard allows readers to select a price range and explore how district-level review scores and overall rating differences vary across room types.
+
+Chapter 3 revealed that superhosts consistently have lower availability than non-superhosts across Paris neighbourhoods. Chapter 4 extends this analysis by considering guest experiences through ratings, showing that review scores are generally high but vary in geographic consistency across room types. Connecting back to Chapter 1, where hotel rooms were found to be the most expensive and shared rooms the least expensive, these findings encourage travellers to consider price, geographic location, availability, and review scores together when choosing an accommodation that best suits their needs.

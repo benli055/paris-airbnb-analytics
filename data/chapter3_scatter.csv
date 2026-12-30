@@ -1,0 +1,41 @@
+neighbourhood_cleansed,host_status,mean_60,total_listings,highlight,gap_group
+Batignolles-Monceau,Non-superhost,34.181312569521694,1104,False,Other
+Batignolles-Monceau,Superhost,28.813186813186814,1104,False,Other
+Bourse,Non-superhost,32.09567198177677,655,False,Other
+Bourse,Superhost,28.62721893491124,655,False,Other
+Buttes-Chaumont,Non-superhost,32.997071742313324,805,False,Other
+Buttes-Chaumont,Superhost,26.954954954954953,805,False,Other
+Buttes-Montmartre,Non-superhost,33.05385852090032,1576,False,Other
+Buttes-Montmartre,Superhost,23.911475409836065,1576,False,Other
+Entrepôt,Non-superhost,31.01772151898734,1051,False,Other
+Entrepôt,Superhost,24.39910313901345,1051,False,Other
+Gobelins,Non-superhost,33.43478260869565,519,True,Largest gaps
+Gobelins,Superhost,22.606060606060606,519,True,Largest gaps
+Hôtel-de-Ville,Non-superhost,31.31728045325779,555,False,Other
+Hôtel-de-Ville,Superhost,24.894444444444446,555,False,Other
+Louvre,Non-superhost,30.183520599250937,417,False,Other
+Louvre,Superhost,25.57777777777778,417,False,Other
+Luxembourg,Non-superhost,30.886363636363637,510,True,Smallest gaps
+Luxembourg,Superhost,29.412587412587413,510,True,Smallest gaps
+Ménilmontant,Non-superhost,32.43238993710692,772,True,Largest gaps
+Ménilmontant,Superhost,21.14179104477612,772,True,Largest gaps
+Observatoire,Non-superhost,33.496613995485326,565,False,Other
+Observatoire,Superhost,25.703703703703702,565,False,Other
+Opéra,Non-superhost,31.770569620253166,845,False,Other
+Opéra,Superhost,27.764102564102565,845,False,Other
+Palais-Bourbon,Non-superhost,29.52112676056338,482,True,Smallest gaps
+Palais-Bourbon,Superhost,28.581196581196583,482,True,Smallest gaps
+Panthéon,Non-superhost,26.638743455497384,529,False,Other
+Panthéon,Superhost,24.318840579710145,529,False,Other
+Passy,Non-superhost,34.028344671201815,1077,False,Other
+Passy,Superhost,28.16374269005848,1077,False,Other
+Popincourt,Non-superhost,31.064741035856574,1325,False,Other
+Popincourt,Superhost,25.145762711864407,1325,False,Other
+Reuilly,Non-superhost,32.80497925311203,617,True,Largest gaps
+Reuilly,Superhost,23.447154471544714,617,True,Largest gaps
+Temple,Non-superhost,30.79110251450677,793,True,Smallest gaps
+Temple,Superhost,28.677824267782427,793,True,Smallest gaps
+Vaugirard,Non-superhost,33.58563535911602,1215,False,Other
+Vaugirard,Superhost,25.965034965034967,1215,False,Other
+Élysée,Non-superhost,32.47126436781609,596,False,Other
+Élysée,Superhost,29.485915492957748,596,False,Other

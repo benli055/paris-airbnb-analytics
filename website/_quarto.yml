@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: ../docs
+  resources:
+    - charts/
+
+website:
+  #TODO: update title
+  title: "Airbnb Paris Edition" 
+  
+  sidebar:
+    style: "docked"
+    search: false
+    contents:
+      - text: "Introduction"
+        href: index.qmd
+        
+      # TODO: update this section according to your findings
+      - section: "Findings"
+        contents:
+          - text: "Chapter 1: Airbnb Room Types"
+            href: finding-01.qmd
+          - text: "Chapter 2: Airbnb Pricing by Neighbourhood"
+            href: finding-02.qmd
+          - text: "Chapter 3: Airbnb Availability"
+            href: finding-03.qmd
+          - text: "Chapter 4: Geographic Patterns in Airbnb Reviews"
+            href: finding-04.qmd
+
+      - text: "Project Limitations"
+        href: limitations.qmd
+      - text: "References & Sources"
+        href: reference.qmd
+
+format:
+  html:
+    theme: [cosmo] 
+    toc: false
+    include-in-header:
+      - text: |
+          <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+          <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+          <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>

@@ -1,0 +1,26 @@
+---
+title: Limitations and Conclusion
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python (proj-venv)
+    language: python
+    name: proj-venv
+---
+## Limitations
+**Limitation 1: Limited temporal analysis**   
+Although the dataset includes timestamped attributes such as `first_review` and `last_review`, these record review dates rather than booking or stay dates. Reviews may be posted after a stay has already concluded, so these attributes cannot directly be used to determine booking dates or seasonal activity trends. Readers should therefore not interpret patterns in review dates as evidence of seasonal changes in booking activity or demand.
+
+**Limitation 2: Subjectivity and review bias**  
+Review scores cannot be interpreted as objective measures of listing quality. Attributes such as cleanliness ratings may be influenced by guests' personal expectations and cultural differences. Furthermore, these ratings represent the perspectives of guests who chose to leave reviews, excluding those who did not. Readers should not conclude that lower-rated listings or neighbourhoods are inherently inferior, as doing so could unfairly stigmatize hosts or neighbourhoods. 
+
+**Limitation 3: Availability does not represent actual bookings**  
+The dataset cannot support conclusions about booking activity or demand based on availability alone. The availability attributes do not distinguish booked nights from dates intentionally blocked by hosts. Therefore, readers should not conclude that listings with lower availability necessarily receive more bookings or are more popular. Our findings describe differences in recorded availability rather than actual occupancy. 
+
+## Conclusion
+Making informed Airbnb accommodation choices in Paris requires balancing price, room type, guest capacity, location, and availability, as prices vary substantially across listing characteristics and neighbourhoods, superhosts consistently have lower availability than non-superhosts, and guest review scores remain generally high across room types despite some geographic variation.

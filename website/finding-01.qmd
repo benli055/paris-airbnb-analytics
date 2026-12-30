@@ -1,0 +1,53 @@
+---
+title: 'Room type sets the price in Paris: Hotel rooms cost the most and shared rooms the least'
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python (proj-venv)
+    language: python
+    name: proj-venv
+---
+
+<script>
+  vegaEmbed('#chart1', './charts/chapter1_chart1.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+
+  vegaEmbed('#chart2', './charts/chapter1_chart2.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+
+  vegaEmbed('#dashboard', './charts/chapter1_dashboard.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+</script>
+
+The introduction asked what trade-offs Paris travellers face across price, availability, property types and guest experiences. We start with the most basic choice, the kind of place to book. A traveller's first decision is what kind of room type (ex. hotel or private) to book, and in Paris that choice largely determines what a night costs.
+
+<div id="chart1"></div>
+
+*Figure 1: Hotel rooms have a median listing price of €261, above entire homes/apartments (€150), private rooms (€104) and shared rooms (€49.50), although entire homes and private rooms reach as high as the €1,000 cap (47 listings). The chart shows n = 16,008 of 16,008 Paris listings; the hotel (n = 136) and shared-room (n = 60) shapes rest on few listings.*
+
+The medians separate the room types clearly, and the violins show that most listings in every type pile up at the lower end of their range, with a long tail of expensive listings, so the typical price is a safer guide than the highest one.
+
+<div id="chart2"></div>
+
+*Figure 2: About 85% of hotel rooms cost over €150, compared with about 65% of shared rooms costing under €75 and about 65% of private rooms under €150. Entire homes/apartments sit in the middle, with about 75% between €75 and €300 (n = 16,008 of 16,008 Paris listings).*
+
+Together the two charts answer the budget question that if a traveller wants to spend less, shared and private rooms are the better options, while hotel rooms are the only type where a high price is the norm rather than the exception. Room type is a strong first filter, but it is not the only thing that contributes to prices.
+
+<div id="dashboard"></div>
+
+This dashboard shows whether the room-type ordering above still holds inside one neighbourhood or one property type, and it bridges to Chapter 2, which compares prices across Paris neighbourhoods. In the Louvre, the priciest neighbourhood, hotel rooms still sit at the top, with a price distribution shifted well to the right of entire homes/apartments and private rooms, but those two types overlap heavily and no shared rooms are listed there at all.
+
+The neighbourhood bars on the left filter the two views on the right, and the property-type dots narrow the price distributions further, so you can see where a room type's price premium or advantage changes. The page opens with one neighbourhood already highlighted so you can see the views respond before you click anything.
+
+Chapter 1 showed that room type is the clearest driver of price, so Chapter 2 asks where in Paris those prices change. Chapter 2 looks at how median prices differ by neighbourhood, from the Louvre to Ménilmontant, and continues from this chapter as even within a room type, the same booking costs very different amounts depending on where it is.

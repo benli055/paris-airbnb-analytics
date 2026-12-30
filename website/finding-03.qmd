@@ -1,0 +1,57 @@
+---
+title: Superhosts consistently trailed non-superhosts in 60-day availability across Paris.
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python (proj-venv)
+    language: python
+    name: proj-venv
+---
+
+<!-- TODO: Copy and Paste this template for other findings -->
+
+<script>
+  // TODO: Update the JSON file paths to match your exported Altair/Vega-Lite chart specifications
+  vegaEmbed('#chart1', './charts/chapter3_chart1.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+
+    vegaEmbed('#chart2', './charts/chapter3_chart2.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+
+    vegaEmbed('#chart3', './charts/chapter3_chart3.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+
+  vegaEmbed('#ch3_dashboard', './charts/chapter3_dashboard.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+</script>
+
+
+<div id="chart1"></div>
+*Figure 1: Across all 20 Paris neighbourhoods, superhosts have lower mean availability over the next 60 days than non-superhosts. Differences range from 0.9 to 11.3 days. Ménilmontant had the largest gap (21.1 days for superhosts vs 32.4 for non-superhosts). (n = 15,609 of 16,008 Paris listings with known host status, aggregated into 40 neighbourhood–host-status groups). The x-axis begins at 15 rather than 0 to make differences in mean availability easier to distinguish.*
+
+<div id="chart2"></div>
+*Figure 2: The underlying availability distributions differ between neighbourhoods with large and small availability gaps, but show similar patterns within each group. This suggests that neighbourhoods with comparable mean availability gaps also share similar underlying availability patterns.
+(n = 3,611 of 16,008 Paris listings, across 6 of 20 neighbourhoods)*
+
+<div id="chart3"></div>
+*Figure 3: Across all 20 Paris neighbourhoods, superhosts averaged fewer available days than non-superhosts, regardless of neighbourhood listing volume. This suggests that neighbourhood popularity alone cannot account for the differences in availability between host groups. The chart displays 40 host-group averages representing 15,609 listings with known host status, while the neighbourhood listing counts include all 16,008 Paris listings. Listing volume is used as a proxy for popularity. The y-axis does not begin at 0 to make differences in mean availability between host groups easier to distinguish.*
+
+## How Do Availability and Guest Review Scores Vary Across Paris Neighbourhoods? 
+<div id="ch3_dashboard" style="margin-bottom: 40px"></div>
+
+This dashboard bridges to chapter 4 (review scores), which allows readers to compare availability across time periods and neighbourhoods, select neighbourhoods to examine their review scores, and click review criteria to explore their distributions. 
+
+Chapter 2 established that the cost of Airbnb accommodation varies considerably across Paris neighbourhoods. Chapter 3 shifts the focus from price to availability, highlighting how differences in availability between superhosts and non-superhosts persist even across neighbourhoods with varying listing volumes. Chapter 4 introduces guest experiences as another consideration for accommodation choices, by examining how review scores vary across room types. 

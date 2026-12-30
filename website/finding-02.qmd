@@ -1,0 +1,86 @@
+---
+title: Median Airbnb prices nearly double between Ménilmontant and Louvre and rise with guest capacity
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .qmd
+      format_name: quarto
+      format_version: '1.0'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python (proj-venv)
+    language: python
+    name: proj-venv
+---
+
+<!-- TODO: Copy and Paste this template for other findings -->
+
+<script>
+  // TODO: Update the JSON file paths to match your exported Altair/Vega-Lite chart specifications
+  vegaEmbed('#chart1', './charts/chapter2_chart1.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+
+  vegaEmbed('#chart2', './charts/chapter2_chart2.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+    
+  vegaEmbed('#dashboard', './charts/chapter2_dashboard.json', {
+    renderer: 'svg',
+    actions: false,
+  })
+</script>
+
+Price is nonetheless an important factor in decision making. Chapter 1 established that Airbnb prices differ across room types. However, room type alone does not capture the full variation in accommodation costs. This chapter extends that finding by examining how prices vary across neighbourhoods and guest capacities, helping travellers identify options that better suit their budgets and group sizes.
+
+<div id="chart1"></div>
+<br>
+*Figure 1: In the default view of all 16,008 listings across 20 Paris neighbourhoods, listings below €100 account for 43.3% of Ménilmontant's 772 listings, compared with 9.4% of Louvre's 417. Their median listing prices are €105.50 and €209, respectively.*
+
+#### Significance
+
+Travellers with limited budgets may find a greater share of lower-priced listings in Ménilmontant than in Louvre. The guest capacity filter allows readers to examine whether these pricing differences persist across group sizes.
+
+However, neighbourhood alone does not determine accommodation costs. Guest capacity adds another dimension to understanding total listing prices.
+
+<br>
+<div id="chart2"></div>
+<br>
+
+*Figure 2: In the default view of all 16,008 listings across 20 Paris neighbourhoods, median listing prices increase from €68 for one guest to €111 for two, €166.50 for 3–4, €266 for 5–6, and €367 for 7+ guests. These are total listing prices, not prices per guest.*
+
+#### Significance
+
+Larger-capacity listings generally have higher total prices, although their distributions overlap. The neighbourhood dropdown allows readers to examine whether this relationship holds locally, while sample sizes provide context when interpreting groups with fewer listings.
+
+However, higher total listing prices do not necessarily mean higher costs per traveller. The dashboard explores whether sharing accommodation improves affordability while accounting for availability.
+
+
+## How can travellers balance accommodation costs per guest and listing availability across Paris neighbourhoods?
+
+Explore how group size, budget, and neighbourhood choice relate to estimated prices per guest and listing availability. This extends Chapter 2's pricing analysis by incorporating availability from Chapter 3.
+
+<br>
+<div id="dashboard"></div>
+<br>
+
+Figure 3: In the default view, the median estimated price per guest decreases from €150 for solo travellers to €44.30 for groups of ten. For two guests, 12,890 listings have at least one available day, with neighbourhood-level availability ranging from 77% to 88%. The default selection is two guests, €0–1,000, and a 30-day availability window.
+
+Note: The dashboard includes listings that can accommodate at least the selected number of guests. Estimated prices per guest assume that the total listing price is shared equally.
+
+#### Significance
+
+Sharing accommodation can reduce estimated costs per guest, while greater availability does not necessarily translate into lower prices. For groups of two, extending the availability window from 30 to 365 days increases eligible available listings by 17.7%, while the median estimated price per guest remains €75.
+
+These findings help travellers evaluate the trade-offs between affordability, group size, and accommodation availability.
+
+#### Instructions
+
+1. Click a bar on the left to select your group size 
+2. Adjust the availability period and minimum and maximum price sliders
+3. When you have a neighbourhood in mind, click a neighbourhood on the right to filter the left chart. Or, double-click to return to all Paris listings. 
+
+#### What's Next
+Although neighbourhood and guest capacity shape accommodation costs, affordability alone does not establish whether suitable listings are available. Chapter 3 extends this analysis by examining how availability varies across neighbourhoods and host categories.
